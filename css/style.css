@@ -1,0 +1,353 @@
+/* ===== Theme Colours ===== */
+/* 1. Saffron (primary)  2. Blue (secondary)  3. Sun yellow (accent) */
+:root {
+  --saffron: #ff9933;
+  --saffron-dark: #e07000;
+  --saffron-light: #fff3e6;
+  --sky: #1565c0;        /* blue */
+  --sky-dark: #0d47a1;   /* dark blue */
+  --sky-light: #e3f0fc;  /* light blue */
+  --sun: #ffc915;
+  --text-dark: #2b2b2b;
+}
+
+body {
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+/* ===== Topbar (Saffron) ===== */
+.topbar {
+  background: linear-gradient(90deg, var(--saffron-dark), var(--saffron));
+  color: #ffffff;
+}
+
+.topbar a {
+  color: #ffffff;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.topbar a:hover {
+  color: var(--sun);
+}
+
+/* 3 equal columns: left | middle | right */
+.topbar-grid {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 10px;
+}
+
+.topbar-grid > div:last-child {
+  text-align: right;
+}
+
+/* Admission badge (Sun yellow) */
+.admission-text {
+  background-color: var(--sun);
+  color: var(--text-dark);
+  padding: 2px 12px;
+  border-radius: 20px;
+  font-weight: 700;
+  animation: blink 1.5s infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0.6; }
+}
+
+/* Social icons (hover Blue) */
+.social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin-left: 6px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.25);
+  transition: background-color 0.3s;
+}
+
+.social a:hover {
+  background-color: var(--sky-dark);
+  color: #ffffff;
+}
+
+/* ===== Navbar ===== */
+.main-nav {
+  background-color: #ffffff;
+  border-bottom: 4px solid;
+  border-image: linear-gradient(90deg, var(--saffron), var(--sun), var(--sky)) 1;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.navbar-brand .logo {
+  height: 55px;
+  width: auto;
+}
+
+/* College name (Saffron) */
+.brand-name {
+  display: block;
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--saffron-dark);
+  line-height: 1.2;
+}
+
+/* "Since 1992" (Blue) */
+.brand-sub {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--sky-dark);
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* Menu links */
+.main-nav .nav-link {
+  color: var(--text-dark);
+  font-weight: 600;
+  margin: 0 4px;
+  position: relative;
+  transition: color 0.3s;
+}
+
+.main-nav .nav-link:hover,
+.main-nav .nav-link.active,
+.main-nav .nav-link.show {
+  color: var(--saffron-dark);
+}
+
+/* Underline animation (Saffron -> Sun) on desktop */
+@media (min-width: 992px) {
+  .main-nav .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 0;
+    height: 3px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--saffron), var(--sun));
+    transition: all 0.3s;
+  }
+
+  .main-nav .nav-link:hover::after,
+  .main-nav .nav-link.active::after {
+    left: 15%;
+    width: 70%;
+  }
+}
+
+/* Dropdown (Saffron border, Blue hover) */
+.main-nav .dropdown-menu {
+  border: none;
+  border-top: 3px solid var(--saffron);
+  border-radius: 0 0 8px 8px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  padding: 0;
+}
+
+.main-nav .dropdown-item {
+  padding: 10px 18px;
+  font-weight: 500;
+  color: var(--text-dark);
+  border-left: 3px solid transparent;
+  transition: all 0.3s;
+}
+
+.main-nav .dropdown-item:hover {
+  background-color: var(--sky-light);
+  color: var(--sky-dark);
+  border-left-color: var(--sun);
+  padding-left: 24px;
+}
+
+/* ===== Mobile ===== */
+@media (max-width: 991px) {
+  .brand-name { font-size: 0.95rem; }
+  .navbar-brand .logo { height: 45px; }
+
+  /* Topbar: stack in one column, centred */
+  .topbar-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .topbar-grid > div:last-child {
+    text-align: center;
+  }
+}
+
+/* ===== Footer ===== */
+.footer {
+  background-color: #0a2350;   /* deep navy blue */
+  color: #d6deea;
+  border-top: 4px solid;
+  border-image: linear-gradient(90deg, var(--saffron), var(--sun), var(--sky)) 1;
+}
+
+.footer-title {
+  color: var(--saffron);
+  font-weight: 700;
+  margin-bottom: 20px;
+  position: relative;
+  padding-bottom: 10px;
+}
+
+/* Small sun-yellow line under each heading */
+.footer-title::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 45px;
+  height: 3px;
+  border-radius: 2px;
+  background-color: var(--sun);
+}
+
+.footer a {
+  color: #d6deea;
+  text-decoration: none;
+  transition: all 0.3s;
+}
+
+.footer a:hover {
+  color: var(--sun);
+}
+
+/* Contact list */
+.footer-contact li {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.footer-contact i {
+  color: var(--saffron);
+}
+
+/* Link lists with arrow */
+.footer-links li {
+  margin-bottom: 10px;
+}
+
+.footer-links a::before {
+  content: "\203A";           /* › arrow */
+  color: var(--saffron);
+  font-weight: 700;
+  margin-right: 8px;
+}
+
+.footer-links a:hover {
+  padding-left: 6px;
+}
+
+/* Social icons in footer */
+.footer-social a {
+  margin-left: 0;
+  margin-right: 8px;
+  width: 34px;
+  height: 34px;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.footer-social a:hover {
+  background-color: var(--saffron);
+  color: #ffffff;
+}
+
+/* Copyright bar */
+.footer-bottom {
+  background-color: #061633;
+  color: #aab6c8;
+}
+
+/* ===== Back to Top Button ===== */
+.back-to-top {
+  position: fixed;
+  right: 25px;
+  bottom: 25px;
+  width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background-color: var(--saffron);
+  color: #ffffff;
+  font-size: 1.2rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.4s;
+  z-index: 999;
+}
+
+.back-to-top.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.back-to-top:hover {
+  background-color: var(--sky-dark);
+  color: #ffffff;
+}
+
+/* ===== Floating Social Media Bar (Right side) ===== */
+.icon-bar {
+  position: fixed;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;   /* keeps icons stuck to the right edge */
+  z-index: 999;
+}
+
+.icon-bar a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  color: #ffffff;
+  font-size: 1.1rem;
+  transition: all 0.3s;
+}
+
+.icon-bar a:first-child { border-top-left-radius: 8px; }
+.icon-bar a:last-child  { border-bottom-left-radius: 8px; }
+
+.icon-bar a:hover {
+  width: 52px;   /* slides out to the left on hover */
+}
+
+.icon-bar .facebook  { background-color: #3b5998; }
+.icon-bar .twitter   { background-color: #1da1f2; }
+.icon-bar .instagram { background: linear-gradient(45deg, #f09433, #dc2743, #bc1888); }
+.icon-bar .whatsapp  { background-color: #25d366; }
+
+/* Smaller on mobile */
+@media (max-width: 576px) {
+  .icon-bar a {
+    width: 34px;
+    height: 34px;
+    font-size: 0.95rem;
+  }
+}
+
+/* ===== Admissions badge as a link ===== */
+.topbar a.admission-text {
+  color: var(--text-dark);
+}
+
+.topbar a.admission-text:hover {
+  color: var(--text-dark);
+  background-color: #ffffff;
+  animation: none;
+}
