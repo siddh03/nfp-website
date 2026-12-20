@@ -1,0 +1,560 @@
+/* ===== Page Banner ===== */
+.page-banner {
+  position: relative;
+  padding: 90px 0;
+  background: linear-gradient(135deg, rgba(10, 35, 80, 0.75), rgba(224, 112, 0, 0.5)),
+              url("../images/about-banner.jpg") center / cover no-repeat;
+}
+
+.page-banner-title {
+  font-size: 2.8rem;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.page-banner .breadcrumb-item,
+.page-banner .breadcrumb-item a {
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.page-banner .breadcrumb-item a:hover {
+  color: var(--sun);
+}
+
+.page-banner .breadcrumb-item.active {
+  color: var(--sun);
+}
+
+.page-banner .breadcrumb-item + .breadcrumb-item::before {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+@media (max-width: 768px) {
+  .page-banner { padding: 60px 0; }
+  .page-banner-title { font-size: 2rem; }
+}
+
+/* ===== Who We Are ===== */
+.about-full p {
+  color: #555;
+  line-height: 1.8;
+}
+
+.about-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.about-badges span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--saffron-light);
+  color: var(--saffron-dark);
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 8px 16px;
+  border-radius: 30px;
+  border: 1px solid var(--saffron);
+}
+
+/* Objective line */
+.about-full .about-highlight {
+  color: var(--sky-dark);
+  font-weight: 600;
+  border-left: 4px solid var(--saffron);
+  padding-left: 14px;
+  margin-bottom: 0;
+}
+
+/* Photo with "Since 1992" badge */
+.about-full-img-wrap {
+  position: relative;
+}
+
+.about-full-img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.about-full-badge {
+  position: absolute;
+  right: 20px;
+  bottom: -25px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background-color: var(--saffron-dark);
+  color: #ffffff;
+  padding: 14px 22px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.about-full-badge strong {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2.2rem;
+  line-height: 1;
+  order: 2;
+}
+
+.about-full-badge span {
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: right;
+}
+
+/* Sub headings */
+.about-sub {
+  font-weight: 800;
+  color: var(--sky-dark);
+  margin-bottom: 30px;
+}
+
+/* ===== Approval boxes ===== */
+.approval-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.approval-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background-color: #ffffff;
+  border: 1px solid #e8e8e8;
+  border-top: 3px solid var(--saffron);
+  border-radius: 10px;
+  padding: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+  transition: all 0.3s;
+}
+
+.approval-box:hover {
+  transform: translateY(-3px);
+  border-top-color: var(--sky-dark);
+}
+
+.approval-box i {
+  font-size: 1.6rem;
+  color: var(--saffron-dark);
+}
+
+.approval-box span {
+  font-size: 0.8rem;
+  color: #777;
+  line-height: 1.3;
+}
+
+.approval-box strong {
+  color: var(--sky-dark);
+  font-size: 0.85rem;
+}
+
+/* Photo: saffron dotted pattern behind it */
+.about-full-img-wrap::before {
+  content: "";
+  position: absolute;
+  top: -20px;
+  left: -20px;
+  width: 140px;
+  height: 140px;
+  background-image: radial-gradient(var(--saffron) 2px, transparent 2px);
+  background-size: 14px 14px;
+  opacity: 0.5;
+  z-index: 0;
+}
+
+.about-full-img,
+.about-full-badge {
+  position: relative;
+  z-index: 1;
+}
+
+.about-full-badge {
+  position: absolute;
+}
+
+@media (max-width: 576px) {
+  .approval-row { grid-template-columns: 1fr; }
+}
+
+/* ===== Our Journey (vertical timeline) ===== */
+.timeline {
+  position: relative;
+  max-width: 760px;
+  margin: 0 auto;
+  padding-left: 40px;
+}
+
+.timeline-item {
+  position: relative;
+  padding-bottom: 32px;
+}
+
+.timeline-item:last-child {
+  padding-bottom: 0;
+}
+
+/* Line from each dot down to the next one */
+.timeline-item:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: -28px;
+  top: 14px;
+  bottom: -14px;
+  width: 3px;
+  background: linear-gradient(180deg, var(--saffron), var(--sky-dark));
+}
+
+/* Dot on the line */
+.timeline-dot {
+  position: absolute;
+  z-index: 1;
+  left: -38px;
+  top: 4px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  border: 5px solid var(--saffron);
+}
+
+.timeline-item:last-child .timeline-dot {
+  border-color: var(--sky-dark);
+}
+
+.timeline-year {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--saffron-dark);
+}
+
+.timeline-item h6 {
+  font-weight: 700;
+  color: var(--sky-dark);
+  margin: 4px 0 6px;
+}
+
+.timeline-item p {
+  margin: 0;
+  color: #555;
+  line-height: 1.7;
+}
+
+/* ===== Trust box ===== */
+.trust-box {
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(13, 71, 161, 0.12);
+}
+
+/* Left: dark blue panel */
+.trust-side {
+  background: linear-gradient(160deg, var(--sky-dark), #0a2350);
+  color: #ffffff;
+  padding: 36px 30px;
+  border-bottom: 5px solid var(--saffron);
+}
+
+.trust-side-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background-color: var(--saffron);
+  font-size: 1.5rem;
+  margin-bottom: 16px;
+}
+
+.trust-side .trust-side-tag {
+  color: var(--sun);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 4px;
+}
+
+.trust-side h4 {
+  font-weight: 800;
+  margin-bottom: 20px;
+}
+
+.trust-facts li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+  padding: 8px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.trust-facts i {
+  color: var(--sun);
+}
+
+/* Right: white text panel */
+.trust-main {
+  background-color: #ffffff;
+  padding: 36px 34px;
+}
+
+.trust-main p {
+  color: #555;
+  line-height: 1.8;
+}
+
+.trust-main strong {
+  color: var(--sky-dark);
+}
+
+@media (min-width: 992px) {
+  .trust-side { border-bottom: none; border-right: 5px solid var(--saffron); }
+}
+
+@media (max-width: 576px) {
+  .trust-side, .trust-main { padding: 26px 22px; }
+}
+
+/* ===== Why Choose NFP ===== */
+.why-nfp {
+  background-color: var(--sky-light);
+}
+
+.why-card {
+  background-color: #ffffff;
+  border-radius: 14px;
+  padding: 30px 26px;
+  text-align: center;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+  border-bottom: 4px solid transparent;
+  transition: all 0.3s;
+}
+
+.why-card:hover {
+  transform: translateY(-6px);
+  border-bottom-color: var(--saffron);
+  box-shadow: 0 12px 28px rgba(13, 71, 161, 0.12);
+}
+
+.why-icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background-color: var(--saffron-light);
+  color: var(--saffron-dark);
+  font-size: 1.7rem;
+  transition: all 0.3s;
+}
+
+.why-card:hover .why-icon {
+  background-color: var(--saffron);
+  color: #ffffff;
+}
+
+.why-card h5 {
+  font-weight: 700;
+  color: var(--sky-dark);
+  margin-bottom: 10px;
+}
+
+.why-card p {
+  color: #666;
+  margin-bottom: 0;
+  line-height: 1.7;
+}
+
+/* ===== Vision & Mission (numbered design) ===== */
+.vision-mission {
+  background-color: #ffffff;
+}
+
+/* Vision: dark blue card */
+.vm-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  padding: 40px 34px;
+  background: linear-gradient(150deg, var(--sky-dark), #0a2350);
+  color: #ffffff;
+  counter-reset: vm;
+}
+
+/* Mission: light saffron card */
+.vm-card.vm-mission {
+  background: var(--saffron-light);
+  color: var(--text-dark);
+  border: 1px solid #f6d9b8;
+}
+
+/* Big faded icon in the corner */
+.vm-icon {
+  position: absolute;
+  top: -10px;
+  right: -6px;
+  font-size: 7rem;
+  line-height: 1;
+  color: #ffffff;
+  opacity: 0.08;
+}
+
+.vm-mission .vm-icon {
+  color: var(--saffron);
+  opacity: 0.15;
+}
+
+.vm-card h3 {
+  font-size: 1.6rem;
+  font-weight: 800;
+  margin-bottom: 22px;
+  padding-bottom: 12px;
+  border-bottom: 3px solid var(--saffron);
+  display: inline-block;
+}
+
+.vm-card:not(.vm-mission) h3 {
+  color: #ffffff;
+}
+
+.vm-mission h3 {
+  color: var(--sky-dark);
+}
+
+/* Numbered points: 01, 02, 03, 04 */
+.vm-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.vm-list li {
+  position: relative;
+  counter-increment: vm;
+  padding: 0 0 18px 58px;
+  line-height: 1.7;
+}
+
+.vm-list li:last-child {
+  padding-bottom: 0;
+}
+
+.vm-list li::before {
+  content: counter(vm, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: -4px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--sun);
+}
+
+.vm-card:not(.vm-mission) .vm-list li {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.vm-mission .vm-list li {
+  color: #555;
+}
+
+.vm-mission .vm-list li::before {
+  color: var(--saffron-dark);
+}
+
+@media (max-width: 576px) {
+  .vm-card { padding: 30px 24px; }
+  .vm-list li { padding-left: 48px; }
+  .vm-list li::before { font-size: 1.5rem; }
+}
+
+/* ===== Chairman's & Principal's Message (classic) ===== */
+.leader-photo {
+  position: relative;
+  max-width: 320px;
+  margin: 0 auto;
+  padding: 0 16px 16px 0;
+}
+
+/* Saffron frame behind the photo */
+.leader-photo::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 85%;
+  height: 85%;
+  border: 3px solid var(--saffron);
+  border-radius: 12px;
+}
+
+.leader-photo img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.leader-text p {
+  color: #555;
+  line-height: 1.85;
+}
+
+/* Name and role under the message, like a signature */
+.leader-sign {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 2px solid var(--saffron);
+  display: inline-block;
+}
+
+.leader-sign strong {
+  display: block;
+  font-size: 1.15rem;
+  color: var(--sky-dark);
+}
+
+.leader-sign span {
+  color: var(--saffron-dark);
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+/* Principal: light blue background, blue frame on the other side */
+.leader-alt {
+  background-color: var(--sky-light);
+}
+
+.leader-alt .leader-photo {
+  padding: 0 0 16px 16px;
+}
+
+.leader-alt .leader-photo::before {
+  right: auto;
+  left: 0;
+  border-color: var(--sky-dark);
+}
+
+.leader-alt .leader-sign {
+  border-top-color: var(--sky-dark);
+}

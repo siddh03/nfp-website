@@ -379,3 +379,50 @@ body {
     --bs-gutter-x: 1.5rem;
   }
 }
+
+/* ===== Common Section Heading (used on all pages) ===== */
+.section-tag {
+  display: inline-block;
+  color: var(--saffron-dark);
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+  position: relative;
+  padding-left: 40px;
+}
+
+.section-tag::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 30px;
+  height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--saffron), var(--sun));
+}
+
+.text-center .section-tag {
+  padding-left: 0;
+}
+
+.text-center .section-tag::before {
+  display: none;
+}
+
+.section-title {
+  font-weight: 800;
+  color: var(--sky-dark);
+  margin-bottom: 20px;
+}
+
+.section-title span {
+  color: var(--saffron-dark);
+}
+
+.section-subtext {
+  max-width: 650px;
+  color: #555;
+}
