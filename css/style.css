@@ -351,3 +351,31 @@ body {
   background-color: #ffffff;
   animation: none;
 }
+
+/* ===== Mobile navbar: logo + name + menu button on one line ===== */
+@media (max-width: 991px) {
+  .main-nav .navbar-brand {
+    flex: 1 1 0;          /* take the free space, but allow shrinking */
+    min-width: 0;
+    white-space: normal;  /* let the name wrap instead of pushing the button down */
+    margin-right: 8px;
+  }
+
+  .main-nav .navbar-toggler {
+    flex-shrink: 0;       /* button never shrinks or moves */
+  }
+}
+
+@media (max-width: 400px) {
+  .navbar-brand .logo { height: 38px; }
+  .brand-name { font-size: 0.82rem; }
+  .brand-sub { font-size: 0.62rem; letter-spacing: 0; }
+}
+
+/* ===== Mobile: stop extra space on the right ===== */
+/* Big g-5 gaps make rows wider than the screen on phones, so use a smaller gap */
+@media (max-width: 767px) {
+  .row.g-5 {
+    --bs-gutter-x: 1.5rem;
+  }
+}
